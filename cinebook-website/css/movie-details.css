@@ -39,14 +39,6 @@
   box-shadow: var(--shadow-md);
 }
 
-.movie-detail-poster-wrap::after {
-  position: absolute;
-  inset: 30% 0 0;
-  content: "";
-  background: linear-gradient(transparent, rgba(16, 14, 12, 0.9));
-  pointer-events: none;
-}
-
 .movie-detail-poster-wrap > img {
   width: 100%;
   height: 100%;
@@ -59,25 +51,6 @@
   inset: 0;
   display: block;
   background: transparent;
-}
-
-.movie-poster-caption {
-  position: absolute;
-  z-index: 1;
-  right: var(--space-md);
-  bottom: var(--space-md);
-  left: var(--space-md);
-  color: #fff;
-}
-
-.movie-poster-caption h2 {
-  font-family: var(--font-headline);
-  font-size: 22px;
-  line-height: 1.25;
-}
-
-.movie-poster-caption p {
-  font-size: 13px;
 }
 
 .movie-detail-copy {

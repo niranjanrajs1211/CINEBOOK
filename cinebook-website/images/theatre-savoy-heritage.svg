@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Savoy Heritage House">
+  <rect width="800" height="450" fill="#261E19"/>
+  <rect x="28" y="28" width="744" height="394" fill="none" stroke="#FFB68E" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="140" y="80" width="520" height="200" rx="6" fill="#100E0C" stroke="#903F00" stroke-width="2"/>
+  <path d="M140 280 L220 200 L580 200 L660 280 Z" fill="#903F00" fill-opacity="0.22"/>
+  <text x="400" y="346" text-anchor="middle" fill="#FFF8F5" font-family="Georgia, serif" font-size="28" font-weight="600">Savoy Heritage House</text>
+  <text x="400" y="378" text-anchor="middle" fill="#DDC1B3" font-family="Georgia, serif" font-size="13" letter-spacing="2.2">UNIVERSITY ROW</text>
+</svg>

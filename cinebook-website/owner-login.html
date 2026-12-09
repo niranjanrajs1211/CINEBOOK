@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theatre Owner Portal — CineBook</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/owner.css">
+</head>
+<body>
+  <main class="owner-split-layout">
+
+    <!-- Left Half: Branded Panel -->
+    <section aria-label="Theatre Owner Portal overview" class="owner-brand-panel">
+      <a href="index.html" class="brand-link">
+        <span class="material-symbols-outlined brand-icon" aria-hidden="true">local_movies</span>
+        <span class="text-headline-md">CineBook</span>
+      </a>
+
+      <div style="max-width: 448px; display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <span class="text-label-md text-primary uppercase">Partner Management</span>
+          <h1 class="text-display-lg">Theatre Owner Portal</h1>
+          <p class="text-body-lg text-muted">Keep your auditoriums, schedules, and venue details accurate for local moviegoers.</p>
+        </div>
+
+        <ul class="owner-feature-list">
+          <li class="owner-feature-item">
+            <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">schedule</span>
+            <span class="text-body-md">Manage showtimes</span>
+          </li>
+          <li class="owner-feature-item">
+            <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">sell</span>
+            <span class="text-body-md">Update ticket prices</span>
+          </li>
+          <li class="owner-feature-item">
+            <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">theaters</span>
+            <span class="text-body-md">Maintain your theatre profile</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="text-body-sm text-muted">CineBook Theatre Operations</p>
+    </section>
+
+    <!-- Right Half: Centred Login Card -->
+    <section aria-label="Owner Login" class="owner-auth-panel">
+      <div class="owner-auth-wrap">
+        <div class="owner-auth-card">
+          <h2 class="text-headline-lg">Owner Login</h2>
+
+          <div id="login-failed-banner" role="alert" class="alert alert-error hidden">
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+            <p id="login-failed-message">Invalid demo credentials. Check the email or username and password shown below.</p>
+          </div>
+
+          <form id="owner-login-form" novalidate style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="form-group">
+              <label for="owner-email" class="form-label">Email or username</label>
+              <input id="owner-email" type="text" placeholder="owner@cinebook.demo" autocomplete="username" aria-invalid="false" aria-describedby="owner-email-error" class="form-input" required>
+              <p id="owner-email-error" class="form-error hidden">Please enter a valid email address or username.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="owner-password" class="form-label">Password</label>
+              <div class="password-field-wrap">
+                <input id="owner-password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="8" aria-invalid="false" aria-describedby="owner-password-error" class="form-input" required>
+                <button id="toggle-password-btn" type="button" aria-label="Show password" class="password-toggle-btn">
+                  <span id="toggle-password-icon" class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="owner-password-error" class="form-error hidden">Please enter a password of at least 8 characters.</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Login</button>
+          </form>
+
+          <p class="text-body-sm text-muted" style="text-align: center; padding-top: var(--space-xs); border-top: 1px solid var(--color-outline-variant);">
+            Frontend demonstration only - this is not real authentication.<br>
+            Demo email / username: <strong>owner@cinebook.demo</strong> / <strong>owner</strong><br>
+            Demo password: <strong>Owner@123</strong>
+          </p>
+        </div>
+
+        <a href="index.html" class="btn-link">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Back to CineBook website</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/owner-login.js"></script>
+</body>
+</html>

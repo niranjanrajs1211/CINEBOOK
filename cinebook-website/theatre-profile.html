@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theatre Profile — Starlight Cinemas · CineBook</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/owner.css">
+</head>
+<body>
+  <div class="page-shell">
+
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="material-symbols-outlined brand-icon" aria-hidden="true">local_movies</span>
+          <span class="text-headline-md">CineBook</span>
+        </a>
+
+        <nav id="owner-desktop-nav" aria-label="Owner portal navigation" class="site-nav">
+          <a href="owner-home.html" data-nav-page="owner-home.html" class="nav-link">Home</a>
+          <a href="owner-dashboard.html" data-nav-page="owner-dashboard.html" class="nav-link">Dashboard</a>
+          <a href="theatre-profile.html" data-nav-page="theatre-profile.html" class="nav-link">Theatre Profile</a>
+        </nav>
+
+        <nav id="customer-desktop-nav" aria-label="Primary navigation" class="site-nav hidden">
+          <a href="index.html" data-nav-page="index.html" class="nav-link">Home</a>
+          <a href="movies.html" data-nav-page="movies.html" class="nav-link">Movies</a>
+          <a href="theatres.html" data-nav-page="theatres.html" class="nav-link">Theatres</a>
+          <a href="about.html" data-nav-page="about.html" class="nav-link">About / Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a id="owner-logout-link" href="owner-login.html" data-owner-logout class="btn btn-secondary btn-sm header-desktop-only">
+            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </a>
+          <a id="customer-owner-login-link" href="owner-login.html" class="btn btn-secondary btn-sm header-desktop-only hidden">Theatre Owner Login</a>
+
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open navigation menu">
+            <span id="nav-toggle-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-panel" aria-label="Mobile owner navigation" class="mobile-nav-panel">
+        <a href="owner-home.html" data-nav-page="owner-home.html" data-owner-nav class="nav-link">Home</a>
+        <a href="owner-dashboard.html" data-nav-page="owner-dashboard.html" data-owner-nav class="nav-link">Dashboard</a>
+        <a href="theatre-profile.html" data-nav-page="theatre-profile.html" data-owner-nav class="nav-link">Theatre Profile</a>
+        <a href="owner-login.html" data-owner-logout data-owner-nav class="nav-link">Logout</a>
+        <a href="index.html" data-nav-page="index.html" data-customer-nav class="nav-link hidden">Home</a>
+        <a href="movies.html" data-nav-page="movies.html" data-customer-nav class="nav-link hidden">Movies</a>
+        <a href="theatres.html" data-nav-page="theatres.html" data-customer-nav class="nav-link hidden">Theatres</a>
+        <a href="about.html" data-nav-page="about.html" data-customer-nav class="nav-link hidden">About / Contact</a>
+        <a href="owner-login.html" data-customer-nav class="nav-link hidden">Theatre Owner Login</a>
+      </nav>
+    </header>
+
+    <main id="top" class="page-main">
+
+      <!-- Cover Banner -->
+      <section id="profile-cover" aria-label="Theatre cover" class="profile-cover">
+        <img id="profile-cover-img" src="images/theatre-starlight.svg" alt="Starlight Cinemas lobby cover">
+        <div class="profile-cover-scrim" aria-hidden="true"></div>
+
+        <div class="container profile-cover-inner">
+          <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+            <h1 id="profile-title" class="text-display-lg" style="color: var(--color-dark-on-surface);">Starlight Cinemas</h1>
+            <p class="text-body-lg" style="display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--color-dark-on-surface-variant);">
+              <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+              <span id="profile-location-line">Downtown Arts District · 142 Marquee Ave</span>
+            </p>
+          </div>
+
+          <button id="open-edit-profile-btn" type="button" aria-controls="edit-profile" aria-expanded="false" class="btn btn-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+            <span>Edit Profile</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="profile-not-found" class="container section-pad hidden" aria-labelledby="profile-not-found-title">
+        <div class="empty-state-box">
+          <span class="material-symbols-outlined text-headline-lg text-muted" aria-hidden="true">theaters</span>
+          <h1 id="profile-not-found-title" class="text-headline-lg">Theatre not found</h1>
+          <p class="text-body-lg">We could not find that theatre. Browse all theatres to choose another venue.</p>
+          <a href="theatres.html" class="btn btn-secondary btn-md">Browse theatres</a>
+        </div>
+      </section>
+
+      <div id="profile-content" class="container section-pad" style="display: flex; flex-direction: column; gap: var(--space-xl);">
+
+        <!-- Details & Screens Grid -->
+        <div class="profile-details-grid">
+          <section class="card card-pad-lg" style="gap: var(--space-md);">
+            <h2 class="text-headline-md">Venue Details</h2>
+            <p id="profile-description" class="text-body-md text-muted"></p>
+
+            <div class="grid grid-3" style="padding-top: var(--space-sm); border-top: 1px solid var(--color-outline-variant);">
+              <div style="display: flex; align-items: flex-start; gap: var(--space-sm);">
+                <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">location_on</span>
+                <div>
+                  <p class="text-label-md text-muted uppercase">Address</p>
+                  <p id="profile-address" class="text-body-sm"></p>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: var(--space-sm);">
+                <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">call</span>
+                <div>
+                  <p class="text-label-md text-muted uppercase">Phone</p>
+                  <p id="profile-phone" class="text-body-sm tabular-nums"></p>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: var(--space-sm);">
+                <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">mail</span>
+                <div>
+                  <p class="text-label-md text-muted uppercase">Email</p>
+                  <p id="profile-email" class="text-body-sm"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-pad-lg" style="justify-content: space-between; gap: var(--space-md);">
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              <h2 class="text-headline-md">Screens</h2>
+              <p id="profile-screens-count" class="text-title-lg text-primary tabular-nums">Number of screens: 5</p>
+            </div>
+            <div id="profile-screens-pills" style="display: flex; flex-wrap: wrap; gap: var(--space-xs);"></div>
+          </section>
+        </div>
+
+        <!-- Facilities Section -->
+        <section class="card card-pad-lg" style="gap: var(--space-md);">
+          <h2 class="text-headline-md">Facilities</h2>
+          <div id="profile-facilities-grid" class="grid grid-6"></div>
+        </section>
+
+        <!-- Gallery -->
+        <section style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <h2 class="text-headline-md">Theatre Gallery</h2>
+          <div id="profile-gallery-grid" class="grid grid-4"></div>
+        </section>
+
+        <!-- Edit Theatre Profile Form -->
+        <section id="edit-profile" class="card card-pad-lg card-highlight hidden" style="gap: var(--space-md);" aria-labelledby="edit-profile-heading">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm); border-bottom: 1px solid var(--color-outline-variant); padding-bottom: var(--space-sm);">
+            <h2 id="edit-profile-heading" class="text-headline-md">Edit Theatre Profile</h2>
+            <div id="profile-saved-pill" role="status" class="badge badge-success hidden">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">check_circle</span>
+              <span>Profile updated (saved in this browser)</span>
+            </div>
+          </div>
+
+          <form id="edit-profile-form" novalidate style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label for="edit-name" class="form-label">Theatre Name</label>
+                <input id="edit-name" type="text" class="form-input" required aria-invalid="false" aria-describedby="edit-name-error">
+                <p id="edit-name-error" class="form-error hidden">Enter the theatre name.</p>
+              </div>
+              <div class="form-group">
+                <label for="edit-screens" class="form-label">Number of Screens</label>
+                <input id="edit-screens" type="number" min="1" step="1" class="form-input tabular-nums" required aria-invalid="false" aria-describedby="edit-screens-error">
+                <p id="edit-screens-error" class="form-error hidden">Enter a positive whole number of screens.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-desc" class="form-label">Description</label>
+              <textarea id="edit-desc" rows="2" class="form-textarea" required aria-invalid="false" aria-describedby="edit-desc-error"></textarea>
+              <p id="edit-desc-error" class="form-error hidden">Enter a theatre description.</p>
+            </div>
+
+            <div class="grid grid-3">
+              <div class="form-group">
+                <label for="edit-address" class="form-label">Address</label>
+                <input id="edit-address" type="text" class="form-input" required aria-invalid="false" aria-describedby="edit-address-error">
+                <p id="edit-address-error" class="form-error hidden">Enter the theatre address.</p>
+              </div>
+              <div class="form-group">
+                <label for="edit-phone" class="form-label">Phone</label>
+                <input id="edit-phone" type="tel" class="form-input tabular-nums" required aria-invalid="false" aria-describedby="edit-phone-error">
+                <p id="edit-phone-error" class="form-error hidden">Enter a valid contact phone number.</p>
+              </div>
+              <div class="form-group">
+                <label for="edit-email" class="form-label">Email</label>
+                <input id="edit-email" type="email" class="form-input" required aria-invalid="false" aria-describedby="edit-email-error">
+                <p id="edit-email-error" class="form-error hidden">Enter a valid contact email address.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Facilities</span>
+              <div class="checkbox-row">
+                <label class="checkbox-label text-body-md"><input type="checkbox" name="facility" value="Parking"><span>Parking</span></label>
+                <label class="checkbox-label text-body-md"><input type="checkbox" name="facility" value="Food Court"><span>Food Court</span></label>
+                <label class="checkbox-label text-body-md"><input type="checkbox" name="facility" value="Restrooms"><span>Restrooms</span></label>
+                <label class="checkbox-label text-body-md"><input type="checkbox" name="facility" value="Wheelchair Access"><span>Wheelchair Access</span></label>
+                <label class="checkbox-label text-body-md"><input type="checkbox" name="facility" value="Air Conditioning"><span>Air Conditioning</span></label>
+                <label class="checkbox-label text-body-md"><input type="checkbox" name="facility" value="Snack Bar"><span>Snack Bar</span></label>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: flex-end; gap: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--color-outline-variant);">
+              <button id="reset-profile-btn" type="button" class="btn-link">Reset Form</button>
+              <button id="cancel-profile-btn" type="button" class="btn btn-secondary">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+
+    </main>
+
+    <footer id="owner-profile-footer" class="owner-footer">
+      <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+        <p class="text-body-sm text-muted">© 2026 CineBook Theatre Owner Portal · <span id="profile-footer-venue">Starlight Cinemas</span></p>
+        <a href="index.html" class="btn-link">Back to CineBook site</a>
+      </div>
+    </footer>
+
+    <footer id="customer-profile-footer" class="site-footer section-pad hidden">
+      <div class="container">
+        <div class="site-footer-grid">
+          <div class="footer-col">
+            <div class="brand-link" style="color: inherit;">
+              <span class="material-symbols-outlined" style="color: var(--color-inverse-primary);" aria-hidden="true">local_movies</span>
+              <span class="text-headline-md">CineBook</span>
+            </div>
+            <p class="text-body-sm" style="color: var(--color-dark-on-surface-variant);">Your guide to local cinema screenings and auditoriums.</p>
+          </div>
+          <div class="footer-col">
+            <h2 class="text-label-md footer-heading">Discover</h2>
+            <a href="movies.html" class="footer-link">Movies</a>
+            <a href="theatres.html" class="footer-link">Theatres</a>
+            <a href="index.html#why-cinebook" class="footer-link">Why CineBook</a>
+          </div>
+          <div class="footer-col">
+            <h2 class="text-label-md footer-heading">Company</h2>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="about.html#contact" class="footer-link">Contact</a>
+            <a href="owner-login.html" class="footer-link">Theatre Partners</a>
+          </div>
+          <div class="footer-col">
+            <h2 class="text-label-md footer-heading">Support</h2>
+            <a href="about.html#faq" class="footer-link">Help &amp; FAQ</a>
+            <a href="owner-login.html" class="footer-link">Owner Portal</a>
+            <a href="theatres.html" class="footer-link">Browse Theatres</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="text-body-sm">© 2026 CineBook. All rights reserved.</p>
+          <p class="text-body-sm">Curated Cinema Discovery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/theatre-profile.js"></script>
+</body>
+</html>

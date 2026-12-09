@@ -1,0 +1,260 @@
+/* Movie Details */
+.movie-detail-main {
+  display: block;
+}
+
+.movie-detail-content {
+  max-width: 1120px;
+  padding-top: var(--space-lg);
+}
+
+.movie-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.movie-back-link:hover {
+  text-decoration: underline;
+}
+
+.movie-detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.movie-detail-poster-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--color-dark-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.movie-detail-poster-wrap::after {
+  position: absolute;
+  inset: 30% 0 0;
+  content: "";
+  background: linear-gradient(transparent, rgba(16, 14, 12, 0.9));
+  pointer-events: none;
+}
+
+.movie-detail-poster-wrap > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-poster-play {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  background: transparent;
+}
+
+.movie-poster-caption {
+  position: absolute;
+  z-index: 1;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  left: var(--space-md);
+  color: #fff;
+}
+
+.movie-poster-caption h2 {
+  font-family: var(--font-headline);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.movie-poster-caption p {
+  font-size: 13px;
+}
+
+.movie-detail-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-top: var(--space-xs);
+}
+
+.movie-detail-tags,
+.movie-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.movie-detail-copy h1 {
+  overflow-wrap: anywhere;
+}
+
+.movie-detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.movie-detail-facts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.movie-detail-facts .material-symbols-outlined {
+  color: var(--color-primary);
+  font-size: 18px;
+}
+
+.movie-status-fact {
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-success-container);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.movie-status-fact .material-symbols-outlined {
+  color: var(--color-success);
+}
+
+.movie-synopsis {
+  max-width: 70ch;
+  color: var(--color-on-surface-variant);
+  line-height: 1.65;
+}
+
+.movie-detail-section {
+  padding: var(--space-xl) 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.movie-detail-section .section-header {
+  margin-bottom: var(--space-lg);
+}
+
+.movie-cast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.movie-cast-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.movie-cast-avatar {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  margin-bottom: var(--space-xs);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container);
+  color: var(--color-primary);
+  font-family: var(--font-headline);
+  font-size: 20px;
+}
+
+.movie-trailer-preview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  overflow: hidden;
+  border: 1px solid #342a22;
+  background: #100e0c;
+  color: #fff;
+  text-align: center;
+}
+
+.movie-trailer-play-btn {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-container);
+  color: #fff;
+  transition: background-color var(--transition-state), transform var(--transition-state);
+}
+
+.movie-trailer-play-btn:hover {
+  background: var(--color-primary);
+  transform: scale(1.04);
+}
+
+.movie-trailer-play-btn .material-symbols-outlined {
+  font-size: 32px;
+}
+
+.movie-trailer-preview > p {
+  padding: 0 var(--space-md);
+}
+
+.movie-trailer-player-length {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.movie-more-section {
+  padding-bottom: var(--space-section);
+}
+
+@media (max-width: 768px) {
+  .movie-detail-content {
+    padding-top: var(--space-md);
+  }
+
+  .movie-detail-hero {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .movie-detail-poster-wrap {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .movie-detail-copy h1 {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .movie-cast-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-lg);
+  }
+}

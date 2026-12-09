@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Contact — CineBook</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body>
+  <div class="page-shell">
+
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="material-symbols-outlined brand-icon" aria-hidden="true">local_movies</span>
+          <span class="text-headline-md">CineBook</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="site-nav">
+          <a href="index.html" data-nav-page="index.html" class="nav-link">Home</a>
+          <a href="movies.html" data-nav-page="movies.html" class="nav-link">Movies</a>
+          <a href="theatres.html" data-nav-page="theatres.html" class="nav-link">Theatres</a>
+          <a href="about.html" data-nav-page="about.html" class="nav-link">About / Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="owner-login.html" class="btn btn-secondary btn-sm header-desktop-only">Theatre Owner Login</a>
+
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open navigation menu">
+            <span id="nav-toggle-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-panel" aria-label="Mobile navigation" class="mobile-nav-panel">
+        <a href="index.html" data-nav-page="index.html" class="nav-link">Home</a>
+        <a href="movies.html" data-nav-page="movies.html" class="nav-link">Movies</a>
+        <a href="theatres.html" data-nav-page="theatres.html" class="nav-link">Theatres</a>
+        <a href="about.html" data-nav-page="about.html" class="nav-link">About / Contact</a>
+        <a href="owner-login.html" data-nav-page="owner-login.html" class="nav-link">Theatre Owner Login</a>
+      </nav>
+    </header>
+
+    <main id="top" class="page-main">
+
+      <!-- About Section -->
+      <section id="about" class="surface-strip surface-strip-bottom-only section-pad">
+        <div class="container" style="display: flex; flex-direction: column; gap: var(--space-xl);">
+          <div style="max-width: 768px; display: flex; flex-direction: column; gap: var(--space-md);">
+            <h1 class="text-display-lg">About CineBook</h1>
+            <p class="text-body-lg text-muted">CineBook connects filmgoers with curated movie discovery and clear local theatre information—covering projection formats, accessibility, and screen counts—while offering theatre owners a dedicated management section to keep their venue listings up to date.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card card-pad" style="gap: var(--space-sm);">
+              <div class="icon-circle icon-circle-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">movie</span>
+              </div>
+              <h2 class="text-title-lg">For Movie Lovers</h2>
+              <p class="text-body-md text-muted">Browse now-showing slates, filter by genre or language, and compare nearby auditoriums.</p>
+            </article>
+
+            <article class="card card-pad" style="gap: var(--space-sm);">
+              <div class="icon-circle icon-circle-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+              </div>
+              <h2 class="text-title-lg">For Theatre Owners</h2>
+              <p class="text-body-md text-muted">Manage screen counts, venue facilities, and showtime schedules through a dedicated owner portal.</p>
+            </article>
+
+            <article class="card card-pad" style="gap: var(--space-sm);">
+              <div class="icon-circle icon-circle-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">code</span>
+              </div>
+              <h2 class="text-title-lg">Built with HTML, CSS and JavaScript</h2>
+              <p class="text-body-md text-muted">Lightweight, responsive static web architecture crafted for fast loading on any device.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="container section-pad">
+        <div class="contact-grid">
+          <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              <h2 class="text-headline-lg">Get in touch</h2>
+              <p class="text-body-md text-muted">Questions about a listing, theatre partnership, or feedback? Reach our team directly.</p>
+            </div>
+
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">mail</span>
+                <div>
+                  <div class="text-label-md text-muted uppercase">Email</div>
+                  <div class="text-body-md">hello@cinebook.example</div>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">call</span>
+                <div>
+                  <div class="text-label-md text-muted uppercase">Phone</div>
+                  <div class="text-body-md tabular-nums">+1 (555) 234-8910</div>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">location_on</span>
+                <div>
+                  <div class="text-label-md text-muted uppercase">Address</div>
+                  <div class="text-body-md">410 Marquee Row, Suite 200, Arts District</div>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">schedule</span>
+                <div>
+                  <div class="text-label-md text-muted uppercase">Working Hours</div>
+                  <div class="text-body-md">Mon – Sat, 9:00 AM – 7:00 PM</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-md); border-top: 1px solid var(--color-outline-variant);">
+              <span class="text-label-md text-muted uppercase">Follow CineBook</span>
+              <div class="social-row">
+                <a href="#contact" aria-label="CineBook on Facebook" class="social-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+                </a>
+                <a href="#contact" aria-label="CineBook on Instagram" class="social-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                </a>
+                <a href="#contact" aria-label="CineBook on X" class="social-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                </a>
+                <a href="#contact" aria-label="CineBook on YouTube" class="social-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <form id="contact-form" novalidate class="card card-pad-lg" style="gap: var(--space-md);">
+              <h3 class="text-title-lg">Send us a message</h3>
+
+              <div id="contact-success" role="status" class="alert alert-success hidden">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <p class="text-body-md">Thanks for reaching out. This static demo does not send or store messages.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Name</label>
+                <input id="contact-name" type="text" placeholder="Your full name" class="form-input" required aria-describedby="error-name" aria-invalid="false">
+                <p id="error-name" class="form-error hidden">Please enter your name.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email</label>
+                <input id="contact-email" type="email" placeholder="you@example.com" class="form-input" required aria-describedby="error-email" aria-invalid="false">
+                <p id="error-email" class="form-error hidden">Please enter a valid email address.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea id="contact-message" rows="4" minlength="10" placeholder="Tell us how we can help..." class="form-textarea" required aria-describedby="error-message" aria-invalid="false"></textarea>
+                <p id="error-message" class="form-error hidden">Please enter a message of at least 10 characters.</p>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="surface-strip surface-strip-top-only section-pad">
+        <div class="container container-narrow" style="display: flex; flex-direction: column; gap: var(--space-xl);">
+          <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+            <h2 class="text-headline-lg">Frequently Asked Questions</h2>
+            <p class="text-body-md text-muted">Quick answers about discovering movies, theatres, and managing venue profiles.</p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" aria-controls="faq-panel-cinebook" aria-expanded="true" class="faq-trigger">
+                <span class="text-title-md">What is CineBook?</span>
+                <span class="material-symbols-outlined text-muted faq-icon" aria-hidden="true">expand_less</span>
+              </button>
+              <div id="faq-panel-cinebook" class="faq-panel">
+                <p class="text-body-md text-muted">CineBook is a static cinema discovery and theatre information platform that helps moviegoers browse current and upcoming films, compare local auditoriums, and check venue facilities in one place.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" aria-controls="faq-panel-bookings" aria-expanded="false" class="faq-trigger">
+                <span class="text-title-md">Can I book tickets directly here?</span>
+                <span class="material-symbols-outlined text-muted faq-icon" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="faq-panel-bookings" class="faq-panel hidden">
+                <p class="text-body-md text-muted">This static demo focuses on movie discovery and detailed theatre information so you can explore films and venues cleanly in your browser.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" aria-controls="faq-panel-login" aria-expanded="false" class="faq-trigger">
+                <span class="text-title-md">How do theatre owners log in?</span>
+                <span class="material-symbols-outlined text-muted faq-icon" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="faq-panel-login" class="faq-panel hidden">
+                <p class="text-body-md text-muted">Theatre owners can visit the Owner Portal via the top navigation or footer Theatre Partners link to preview the demo login, dashboard, and theatre profile tools.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" aria-controls="faq-panel-storage" aria-expanded="false" class="faq-trigger">
+                <span class="text-title-md">Where are owner edits saved?</span>
+                <span class="material-symbols-outlined text-muted faq-icon" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="faq-panel-storage" class="faq-panel hidden">
+                <p class="text-body-md text-muted">All sample data and owner portal edits are stored locally in your browser's LocalStorage — no backend server is used.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" aria-controls="faq-panel-support" aria-expanded="false" class="faq-trigger">
+                <span class="text-title-md">How do I contact support?</span>
+                <span class="material-symbols-outlined text-muted faq-icon" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="faq-panel-support" class="faq-panel hidden">
+                <p class="text-body-md text-muted">Use the contact form above or email hello@cinebook.example during working hours (Mon – Sat, 9:00 AM – 7:00 PM).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer section-pad">
+      <div class="container">
+        <div class="site-footer-grid">
+          <div class="footer-col">
+            <div class="brand-link" style="color: inherit;">
+              <span class="material-symbols-outlined" style="color: var(--color-inverse-primary);" aria-hidden="true">local_movies</span>
+              <span class="text-headline-md">CineBook</span>
+            </div>
+            <p class="text-body-sm" style="color: var(--color-dark-on-surface-variant);">Your guide to local cinema screenings and auditoriums.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="text-label-md footer-heading">Discover</h4>
+            <a href="movies.html" class="footer-link">Movies</a>
+            <a href="theatres.html" class="footer-link">Theatres</a>
+            <a href="index.html#why-cinebook" class="footer-link">Why CineBook</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="text-label-md footer-heading">Company</h4>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="about.html#contact" class="footer-link">Contact</a>
+            <a href="owner-login.html" class="footer-link">Theatre Partners</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="text-label-md footer-heading">Support</h4>
+            <a href="about.html#faq" class="footer-link">Help &amp; FAQ</a>
+            <a href="owner-home.html" class="footer-link">Owner Portal</a>
+            <a href="theatre-profile.html?id=theatre-1" class="footer-link">Sample Theatre Profile</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="text-body-sm">© 2026 CineBook. All rights reserved.</p>
+          <p class="text-body-sm">Curated Cinema Discovery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

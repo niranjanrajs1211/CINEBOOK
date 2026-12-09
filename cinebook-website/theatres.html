@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theatres — CineBook</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body>
+  <div class="page-shell">
+
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="material-symbols-outlined brand-icon" aria-hidden="true">local_movies</span>
+          <span class="text-headline-md">CineBook</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="site-nav">
+          <a href="index.html" data-nav-page="index.html" class="nav-link">Home</a>
+          <a href="movies.html" data-nav-page="movies.html" class="nav-link">Movies</a>
+          <a href="theatres.html" data-nav-page="theatres.html" class="nav-link">Theatres</a>
+          <a href="about.html" data-nav-page="about.html" class="nav-link">About / Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="owner-login.html" class="btn btn-secondary btn-sm header-desktop-only">Theatre Owner Login</a>
+
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open navigation menu">
+            <span id="nav-toggle-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-panel" aria-label="Mobile navigation" class="mobile-nav-panel">
+        <a href="index.html" data-nav-page="index.html" class="nav-link">Home</a>
+        <a href="movies.html" data-nav-page="movies.html" class="nav-link">Movies</a>
+        <a href="theatres.html" data-nav-page="theatres.html" class="nav-link">Theatres</a>
+        <a href="about.html" data-nav-page="about.html" class="nav-link">About / Contact</a>
+        <a href="owner-login.html" data-nav-page="owner-login.html" class="nav-link">Theatre Owner Login</a>
+      </nav>
+    </header>
+
+    <main id="top" class="page-main">
+
+      <!-- Page Header & Search Bar -->
+      <section class="surface-strip surface-strip-bottom-only section-pad-sm">
+        <div class="container" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+            <h1 class="text-display-lg">Theatres</h1>
+            <p class="text-body-lg text-muted">Compare nearby auditoriums, screen counts, and venue facilities.</p>
+          </div>
+
+          <div style="max-width: 672px; width: 100%;">
+            <form id="theatre-search-form" role="search" class="search-pill" style="box-shadow: none;">
+              <span class="material-symbols-outlined text-muted" aria-hidden="true">search</span>
+              <input id="theatre-search-input" type="search" aria-label="Search theatres by name or location" placeholder="Search theatres by name or location">
+              <button type="submit" class="btn btn-primary btn-md">Search</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty State -->
+      <section id="theatres-empty-state" class="container section-pad hidden">
+        <div class="empty-state-box">
+          <span class="material-symbols-outlined text-headline-lg text-muted" aria-hidden="true">theaters</span>
+          <p class="text-body-lg">No theatres match your search.</p>
+          <button id="theatre-reset-btn" type="button" class="btn btn-secondary btn-md">Show all theatres</button>
+        </div>
+      </section>
+
+      <!-- Theatre Cards Grid -->
+      <section id="theatres-grid-section" class="container section-pad">
+        <div id="theatres-grid" class="grid grid-3"></div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer section-pad">
+      <div class="container">
+        <div class="site-footer-grid">
+          <div class="footer-col">
+            <div class="brand-link" style="color: inherit;">
+              <span class="material-symbols-outlined" style="color: var(--color-inverse-primary);" aria-hidden="true">local_movies</span>
+              <span class="text-headline-md">CineBook</span>
+            </div>
+            <p class="text-body-sm" style="color: var(--color-dark-on-surface-variant);">Your guide to local cinema screenings and auditoriums.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="text-label-md footer-heading">Discover</h4>
+            <a href="movies.html" class="footer-link">Movies</a>
+            <a href="theatres.html" class="footer-link">Theatres</a>
+            <a href="index.html#why-cinebook" class="footer-link">Why CineBook</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="text-label-md footer-heading">Company</h4>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="about.html#contact" class="footer-link">Contact</a>
+            <a href="owner-login.html" class="footer-link">Theatre Partners</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="text-label-md footer-heading">Support</h4>
+            <a href="about.html#faq" class="footer-link">Help &amp; FAQ</a>
+            <a href="owner-home.html" class="footer-link">Owner Portal</a>
+            <a href="theatre-profile.html?id=theatre-1" class="footer-link">Sample Theatre Profile</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="text-body-sm">© 2026 CineBook. All rights reserved.</p>
+          <p class="text-body-sm">Curated Cinema Discovery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/theatres.js"></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Discover Movies. Find Your Theatre.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#625E59',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5DED8',
+        'light-on-secondary-container': '#66625D',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1B6B3A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E6F4EA',
+        'light-on-success-container': '#0D4722',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EEE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#CCC5BF',
+        'dark-on-secondary': '#33302C',
+        'dark-secondary-container': '#4A4641',
+        'dark-on-secondary-container': '#BAB4AE',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#161311',
+        'dark-surface-bright': '#3C3836',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#33302D',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"Newsreader"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-light-primary-container text-headline-md" aria-hidden="true">local_movies</span>
+          <span class="font-headline text-headline-md tracking-tight" data-design-text-token="headline-md">CineBook</span>
+        </a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="#movies" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Movies</a>
+          <a href="#theatres" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Theatres</a>
+          <a href="#why-cinebook" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- Hero Section -->
+      <section aria-label="Cinema showcase" class="relative w-full min-h-[520px] flex items-center justify-center overflow-hidden bg-dark-surface">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAioRdaj6PHWJ9WkqLVKEqdKa_pSI76OxXX7rMIjgkhy6ENrnox94FZ0EIUZHC77cKSlonoDiaUzWhjOStojcMvZRIlPDahvW78ClMOXlL1T7QVCj36eHFzpcZ7io_loAnb6HIf7JTkubYarrQa3owE5J8ujLPuCMEaotXMojacFqm5AZbSuPhjg-6Iycqfd_8bhqvbpW8doXo3MEUyIAO0YyrU275xAvGYT8L9BkUr9GbRAHRPjKHS6SHX" alt="Luxury cinema auditorium with warm amber wall sconces and a subtle projection beam" class="absolute inset-0 w-full h-full object-cover object-center">
+        <!-- Triple-layer dark scrim for high-contrast linen typography -->
+        <div class="absolute inset-0 bg-dark-surface/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/70 via-dark-surface/40 to-dark-surface/90"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto px-gutter-lg py-section text-center flex flex-col items-center gap-gutter-lg">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" class="font-display text-display-lg text-dark-on-surface text-balance" data-design-text-token="display-lg">Discover Movies. Find Your Theatre.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">Browse tonight&#39;s curated screenings, compare projection formats, and step into the right auditorium.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <a href="#movies" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-light-primary hover:text-light-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Movies</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary-hero -->
+            <a href="#theatres" data-component-id="button-secondary-hero" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full border border-dark-on-surface text-dark-on-surface bg-dark-surface/30 hover:bg-dark-surface/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Find Theatres</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Movie Search Section (overlapping hero bottom) -->
+      <section aria-label="Movie search" class="relative z-20 max-w-3xl w-full mx-auto px-gutter-lg -mt-8">
+        <div class="flex flex-col items-center gap-gutter-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="movie-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xs pl-gutter-lg shadow-md focus-within:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">search</span>
+            <input id="movie-search-input" type="search" aria-label="Search movies by name" placeholder="Search movies by name" class="w-full border-none bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 focus:outline-none">
+            <button type="submit" aria-label="Search" class="shrink-0 inline-flex items-center justify-center px-gutter-xl py-3 rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Search</span>
+            </button>
+          </form>
+
+          <!-- Quick-filter chips -->
+          <div role="group" aria-label="Quick genre filters" class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-genre="Action" aria-pressed="false" type="button" class="genre-chip inline-flex items-center px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Action</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-genre="Comedy" aria-pressed="false" type="button" class="genre-chip inline-flex items-center px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Comedy</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-genre="Drama" aria-pressed="false" type="button" class="genre-chip inline-flex items-center px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Drama</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-genre="Thriller" aria-pressed="false" type="button" class="genre-chip inline-flex items-center px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Thriller</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured and Trending Movies -->
+      <section id="movies" class="max-w-7xl w-full mx-auto px-gutter-xl py-section">
+        <div class="flex items-baseline justify-between gap-gutter-md mb-gutter-xl">
+          <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Featured &amp; Trending Movies</h2>
+          <a href="#all-movies" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline shrink-0" data-design-text-token="label-lg">
+            <span>View all movies</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-5 gap-gutter-lg items-stretch">
+          <!-- Card 1 (Trending) -->
+          <a href="#movie-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-movie-genre="Drama" class="movie-card group flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[2/3] w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDz8PNeVzqEm9HlWxqzmf53uEKcp_8j7da3P2fRmqmKOZDmuJCViQZsYSI8WJQEDTz6LY-D37NLVbIMsRQxqbADjiEFiSYAbM8e61ULzlAMppdBv7bGTPVJjFLXixYja1F4DgZx7kNQxBCFL9FLtJ4D592tFQAmfEK3pE4drwv3CSxJougg5WiXtvL00EN1gla0mTjao06QU4Q6S8ZWpg4CzuB_5tbqvvhHpn7FyvdTUAKxL1XhrZQ7lfMTC6Cg1lbotbU" alt="The Last Projectionist movie poster" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-sm left-gutter-sm px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md" data-design-text-token="label-md">Trending</span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">The Last Projectionist</h3>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Drama</span>
+                <span class="px-2 py-0.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">English</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 2 (Trending) -->
+          <a href="#movie-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-movie-genre="Action" class="movie-card group flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[2/3] w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUIujz2xoIVK0w_kI6cCPMcP_fUSStf1EhXAhOw6kgmZ681ZwB8lK7lFStdjWvqrtBekc8g-5LUJV7lt0iY3POZdOCRoYvG3mSk83NGXLuukEo6zapi8drcLDsFdGcHcQRDN7wWtFNMwBjKv7nvNP_qLICZawJ-w_ohZVxrmi36B5gRvp3SN7T23s2Yq5qTSy2nHz3hFrshTdPleNWJaxjxE1cv_xZJPbljl90ZJReUcNEe7NgVy37aBc41iNN" alt="Apex Protocol movie poster" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-sm left-gutter-sm px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md" data-design-text-token="label-md">Trending</span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Apex Protocol</h3>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Action</span>
+                <span class="px-2 py-0.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">English</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 3 -->
+          <a href="#movie-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-movie-genre="Drama" class="movie-card group flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[2/3] w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbWbRtgjMwIfYvVKPapzgAb3S3ic3jWWFjIzeAepjUeIu11RIg1_7Wpam_0r-XVllgQoKn8nFqoxutzVa1APOwzqm3vMf06ptZCrGCL0eY948ovr9oa_woFcvFRLyTu2PS-Bmj_vJkE0Z6nRYSYcQcGggKYax9L_siIB_UeoQJWPm9VfQQcwd6Uw3JiCYNKdAf8XS_hamfIZRVjPAfGhGo2oaq1zgsPudfzzhvKdSE8nnwMFKLvQT1rvpOjv7wy8vA" alt="Monsoon Nocturne movie poster" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Monsoon Nocturne</h3>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Drama</span>
+                <span class="px-2 py-0.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Hindi</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 4 -->
+          <a href="#movie-4" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-movie-genre="Comedy" class="movie-card group flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[2/3] w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA94n0Jq5JSxTpZn6goIJvFMnHsIMhTWFr2Sq0NqYzIH_8Rce1QoEc4tv29sijZ-cK4ozdtspLJxfkWWoq206oLsb5h2qJp5c0U78K5gZKuIhtxxC09XEQLptrXIEUB-eSmlOsiHUlVQ6g5d6KZFafEgRixgMcGvESPpt29oZYFR7NVct-LV80ZHcFAH2F19NPrpaU8FaLI77iJyHVFcUwbdOW8R-GfqZz4TiwnCThI0B7t3s5ME8hb1dv4G4UKZw" alt="Sunday Matinee movie poster" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Sunday Matinee</h3>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Comedy</span>
+                <span class="px-2 py-0.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">English</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 5 -->
+          <a href="#movie-5" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-movie-genre="Thriller" class="movie-card group flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="relative aspect-[2/3] w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXeEj0lL219n5tiuUoy-P92HJcor_vxlcZomwvojCylU-g5vRiwV26OYz9kvX2R8DmfqxFe0xENECofqFIVRrFJsgDVkk23qM2F8M5bvLn423YhFin46c8eDQt6FzJM1gqhnsDJxNigUGWIB5qCCQKgOkkKtHP-oPfFQROOhngPvjEEokc-YW5JWW8HL5PoqIhcyo9CAy78FbqjjkUs5-IvLOb1RLY2hVlOD-eq0Sixq86jHYbfACkZ1sVrT0" alt="Velvet Alibi movie poster" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Velvet Alibi</h3>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Thriller</span>
+                <span class="px-2 py-0.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">French</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Theatre Quick Access -->
+      <section id="theatres" class="max-w-7xl w-full mx-auto px-gutter-xl pb-section">
+        <div class="flex items-center justify-between gap-gutter-md mb-gutter-xl">
+          <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Find a theatre near you</h2>
+          <a href="#all-theatres" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Browse all theatres</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Theatre 1 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBknR6zRJdqGSIWr1fR3RToSrb1uh9gCYC28iqYU17CLnlCj1SiMIfjqcWjOuSGF0Avator2qclgnG3dUoZeVlKmvXFomrcPyTpmNTitgfZO7nUTmv0hT4xUKGy9V3Ljr3yV4-QPzw0ewxlxRU7328PO_gb6EimNQOPbWRaID1VmJqlT4VPfjuZsON17WX3IfXEtXbxx463xAy64txjOGaGpE2Og_fH0oSImYfcMXdsfQgQGJYw6HSjWlycp_Rtlw" alt="Grand Lumiere Cinema lobby" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Grand Lumiere Cinema</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Downtown Arts District · 1.2 km</p>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface pt-gutter-sm border-t border-light-outline-variant" data-design-text-token="body-md">Dolby Atmos &amp; 35mm Repertory</p>
+            </div>
+          </article>
+
+          <!-- Theatre 2 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaAF34jEmqdm_JqJbLCNcM5D1Fmv6p7YitOzQl6-1Q06mhiIubScxVpWAMeRJJvbGNq45wHSDTPHGx4WUwDwj2Y06t3OjlicwFa1AnBeQhF43EBem0wC-QlA2YphqsJZvbPhOdas6i7m5udyo6336F1f4lKW8O2Zc3LasQy-b_6CLy99FfUtS7NEcCQ1TryMXTPKqM2NSS0ZVXjZ9-EhSJhIcXwbL500ELOeuAbxO3v9pXZ2BajzfIOCf7Xio" alt="Rialto IMAX and Lounge seating" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Rialto IMAX &amp; Lounge</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Midtown West · 2.8 km</p>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface pt-gutter-sm border-t border-light-outline-variant" data-design-text-token="body-md">Laser IMAX &amp; Heated Recliners</p>
+            </div>
+          </article>
+
+          <!-- Theatre 3 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhdiQCaQq9qj4TPlAMabpl9cniqPjBr5qQ811d1z0DMCg_kBknDUV13aKG70TJzJLg4CTmQHolUIt7e0d4juKlA578UrSi4Z_AzDqWBUH609pjR6DX5-J3-1ZmgFfXhQixt8rMYkLFJiRlZb5MopnqGQPm6qHGGTsBshocFPH0sdQ-icK0gVt12SPjizwbkjmaW7lN9zm7xUxHqcUK5R_n4y9Q0cWk5Hw0tIwGW7yZd9_swvISnY0m29IVDfJEqRNYdg" alt="Palace Courtyard 8 twilight entrance" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Palace Courtyard 8</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Old Quarter · 3.4 km</p>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface pt-gutter-sm border-t border-light-outline-variant" data-design-text-token="body-md">4K Dual Projection &amp; Courtyard Café</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Why CineBook Strip -->
+      <section id="why-cinebook" aria-label="Why CineBook" class="w-full border-y border-light-outline-variant bg-light-surface-container-low py-section">
+        <div class="max-w-7xl mx-auto px-gutter-xl">
+          <div class="grid grid-cols-3 gap-gutter-xl">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-primary-container" aria-hidden="true">movie</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Explore Movies</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Curated now-playing slates, genres, and languages at a glance.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-primary-container" aria-hidden="true">theaters</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Discover Theatres</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Compare nearby auditoriums by projection format and seating comfort.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-primary-container" aria-hidden="true">info</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Easy Information</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Clear showtimes, venue facilities, and directions without clutter.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="w-full bg-light-inverse-surface text-light-inverse-on-surface">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-inverse-primary text-headline-md" aria-hidden="true">local_movies</span>
+              <span class="font-headline text-headline-md" data-design-text-token="headline-md">CineBook</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Your guide to local cinema screenings and auditoriums.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Discover</h4>
+            <a href="#movies" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Movies</a>
+            <a href="#theatres" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Theatres</a>
+            <a href="#why-cinebook" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Why CineBook</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Company</h4>
+            <a href="#about" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">About Us</a>
+            <a href="#contact" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Contact</a>
+            <a href="#partners" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Theatre Partners</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Support</h4>
+            <a href="#help" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Help Center</a>
+            <a href="#privacy" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Privacy Policy</a>
+            <a href="#terms" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Terms of Use</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex items-center justify-between">
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 CineBook. All rights reserved.</p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Curated Cinema Discovery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.genre-chip');
+      var cards = document.querySelectorAll('.movie-card');
+      var searchInput = document.getElementById('movie-search-input');
+      var searchForm = document.getElementById('movie-search-form');
+      var activeGenre = null;
+
+      function applyFilters() {
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        cards.forEach(function (card) {
+          var titleEl = card.querySelector('h3');
+          var title = titleEl ? titleEl.textContent.toLowerCase() : '';
+          var genre = card.getAttribute('data-movie-genre') || '';
+          var matchesGenre = !activeGenre || genre === activeGenre;
+          var matchesQuery = !query || title.indexOf(query) !== -1;
+          card.style.display = (matchesGenre && matchesQuery) ? '' : 'none';
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var genre = chip.getAttribute('data-genre');
+          if (activeGenre === genre) {
+            activeGenre = null;
+          } else {
+            activeGenre = genre;
+          }
+          chips.forEach(function (c) {
+            var isSelected = c.getAttribute('data-genre') === activeGenre;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant');
+              c.classList.add('bg-light-primary-container', 'text-light-on-primary-container', 'border-light-primary');
+            } else {
+              c.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant');
+              c.classList.remove('bg-light-primary-container', 'text-light-on-primary-container', 'border-light-primary');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          applyFilters();
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

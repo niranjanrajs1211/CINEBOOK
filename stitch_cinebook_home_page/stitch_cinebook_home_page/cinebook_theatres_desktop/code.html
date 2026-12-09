@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theatres — CineBook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#625E59',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5DED8',
+        'light-on-secondary-container': '#66625D',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1B6B3A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E6F4EA',
+        'light-on-success-container': '#0D4722',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EEE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#CCC5BF',
+        'dark-on-secondary': '#33302C',
+        'dark-secondary-container': '#4A4641',
+        'dark-on-secondary-container': '#BAB4AE',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#161311',
+        'dark-surface-bright': '#3C3836',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#33302D',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"Newsreader"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation (matches Home & Movies shell) -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-light-primary-container text-headline-md" aria-hidden="true">local_movies</span>
+          <span class="font-headline text-headline-md tracking-tight" data-design-text-token="headline-md">CineBook</span>
+        </a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="#movies" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Movies</a>
+          <a href="#theatres" aria-current="page" class="font-label text-label-lg text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Theatres</a>
+          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- Page Header & Search Bar -->
+      <section class="w-full border-b border-light-outline-variant bg-light-surface-container-low py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" class="font-display text-display-lg text-light-on-surface" data-design-text-token="display-lg">Theatres</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">Compare nearby auditoriums, screen counts, and venue facilities.</p>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="max-w-2xl w-full">
+            <form id="theatre-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xs pl-gutter-lg focus-within:border-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">search</span>
+              <input id="theatre-search-input" type="search" aria-label="Search theatres by name or location" placeholder="Search theatres by name or location" class="w-full border-none bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 focus:outline-none">
+              <button type="submit" aria-label="Search" class="shrink-0 inline-flex items-center justify-center px-gutter-xl py-2.5 rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Search</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty State -->
+      <section id="theatres-empty-state" class="hidden max-w-7xl w-full mx-auto px-gutter-xl py-section">
+        <div class="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">theaters</span>
+          <p class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">No theatres match your search.</p>
+          <button id="theatre-reset-btn" type="button" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Show all theatres</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Theatre Cards Grid (6 cards, 3 per row) -->
+      <section id="theatres-grid-section" class="max-w-7xl w-full mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Theatre 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search="Grand Lumiere Cinema Downtown Arts District" class="theatre-card flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBknR6zRJdqGSIWr1fR3RToSrb1uh9gCYC28iqYU17CLnlCj1SiMIfjqcWjOuSGF0Avator2qclgnG3dUoZeVlKmvXFomrcPyTpmNTitgfZO7nUTmv0hT4xUKGy9V3Ljr3yV4-QPzw0ewxlxRU7328PO_gb6EimNQOPbWRaID1VmJqlT4VPfjuZsON17WX3IfXEtXbxx463xAy64txjOGaGpE2Og_fH0oSImYfcMXdsfQgQGJYw6HSjWlycp_Rtlw" alt="Grand Lumiere Cinema lobby" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Grand Lumiere Cinema</h2>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">6 Screens</span>
+                </div>
+                <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+                  <span>Downtown Arts District · 1.2 km</span>
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_parking</span>
+                    <span>Parking</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">restaurant</span>
+                    <span>Food Court</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">accessible</span>
+                    <span>Wheelchair Access</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+                    <span>Air Conditioning</span>
+                  </span>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#theatre-1" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Theatre Profile</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Theatre 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search="Rialto IMAX &amp; Lounge Midtown West" class="theatre-card flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaAF34jEmqdm_JqJbLCNcM5D1Fmv6p7YitOzQl6-1Q06mhiIubScxVpWAMeRJJvbGNq45wHSDTPHGx4WUwDwj2Y06t3OjlicwFa1AnBeQhF43EBem0wC-QlA2YphqsJZvbPhOdas6i7m5udyo6336F1f4lKW8O2Zc3LasQy-b_6CLy99FfUtS7NEcCQ1TryMXTPKqM2NSS0ZVXjZ9-EhSJhIcXwbL500ELOeuAbxO3v9pXZ2BajzfIOCf7Xio" alt="Rialto IMAX and Lounge seating" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Rialto IMAX &amp; Lounge</h2>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">8 Screens</span>
+                </div>
+                <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+                  <span>Midtown West · 2.8 km</span>
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_parking</span>
+                    <span>Parking</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">restaurant</span>
+                    <span>Food Court</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">accessible</span>
+                    <span>Wheelchair Access</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+                    <span>Air Conditioning</span>
+                  </span>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#theatre-2" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Theatre Profile</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Theatre 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search="Palace Courtyard 8 Old Quarter" class="theatre-card flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhdiQCaQq9qj4TPlAMabpl9cniqPjBr5qQ811d1z0DMCg_kBknDUV13aKG70TJzJLg4CTmQHolUIt7e0d4juKlA578UrSi4Z_AzDqWBUH609pjR6DX5-J3-1ZmgFfXhQixt8rMYkLFJiRlZb5MopnqGQPm6qHGGTsBshocFPH0sdQ-icK0gVt12SPjizwbkjmaW7lN9zm7xUxHqcUK5R_n4y9Q0cWk5Hw0tIwGW7yZd9_swvISnY0m29IVDfJEqRNYdg" alt="Palace Courtyard 8 twilight entrance" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Palace Courtyard 8</h2>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">8 Screens</span>
+                </div>
+                <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+                  <span>Old Quarter · 3.4 km</span>
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_parking</span>
+                    <span>Parking</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">restaurant</span>
+                    <span>Food Court</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">accessible</span>
+                    <span>Wheelchair Access</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+                    <span>Air Conditioning</span>
+                  </span>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#theatre-3" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Theatre Profile</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Theatre 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search="Metro Pavilion Multiplex Eastside Harbor" class="theatre-card flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAL1EUjdTU1a30-NBao0VxdMZ_CIfeayejwgVpRaMELskodzq2d49b3jM8gMJmkXeWwbcSVmYSVInBLypAbTv85dSuQAPPrqMmCyzGt_u27Us6cI-b7085v-68v41WLevVu8BJyJIwVRWtxydusIbg7B4GHt72X92pfBKL5WfcETkXigV-tdZcLlsUBjWsVqSJDu2GpZcg_3A-unW7wR-RrtlMT4wK8mHU9wOpQhv9Wv7vqj9tIPxyHcoomVHBVg6Y" alt="Metro Pavilion Multiplex concourse" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Metro Pavilion Multiplex</h2>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">10 Screens</span>
+                </div>
+                <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+                  <span>Eastside Harbor · 4.1 km</span>
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_parking</span>
+                    <span>Parking</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">restaurant</span>
+                    <span>Food Court</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">accessible</span>
+                    <span>Wheelchair Access</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+                    <span>Air Conditioning</span>
+                  </span>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#theatre-4" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Theatre Profile</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Theatre 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search="Savoy Heritage House University Row" class="theatre-card flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB41cg5W9ESYPWg5Ze3aCiPNCfb6xdU2uYCAf5krHEOFzXHu5JBvp_PN9ZX4xpbmigwap6V8aUTKpEK2yUC5AQnFhuzWl62kYaE0DM3YKiyodwno-Wa8z_r1eY7kJeEd0C-WPyPdNo9Dtz9uF6qxPkDky6uhy4NCTM2boYgEv2ln0_DgQy4xfx2RkW7BdAJ_SIumFVowVqs_f3lE-7npI3osIFjrbeYbDaVYTa-uwlACAuoc3vqCOlU40mPdY9aQA" alt="Savoy Heritage House exterior" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Savoy Heritage House</h2>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">4 Screens</span>
+                </div>
+                <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+                  <span>University Row · 4.7 km</span>
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_parking</span>
+                    <span>Parking</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">restaurant</span>
+                    <span>Food Court</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">accessible</span>
+                    <span>Wheelchair Access</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+                    <span>Air Conditioning</span>
+                  </span>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#theatre-5" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Theatre Profile</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Theatre 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search="Skyline Atrium Screens Northgate Mall" class="theatre-card flex flex-col h-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="aspect-video w-full bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9doOXlJrPSVaGLdYe3e5ZFdjWHOovT4f49_14kLLYe6o-nsZldi5gDrrdHo7pgKia5JzkEQ3XwCJUq6zV1Azza6dTAdLuFzL-SBaq6xvVqT14AJ2MqWdjTrmTEOUckn73dbFOl3nguF5xCEtak3YFA5QqZrKsGez_j2xgsEN6TYNibjA4_fOcNPAEUVp2xiMcDieK1lyJCXhQdMhKuCyKMonErirwtj41yOQ5KMBaZNamPkg3zVsKS5jw0mAeIsg" alt="Skyline Atrium Screens lounge" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Skyline Atrium Screens</h2>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">12 Screens</span>
+                </div>
+                <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+                  <span>Northgate Mall · 6.2 km</span>
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_parking</span>
+                    <span>Parking</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">restaurant</span>
+                    <span>Food Court</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">accessible</span>
+                    <span>Wheelchair Access</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+                    <span>Air Conditioning</span>
+                  </span>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#theatre-6" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Theatre Profile</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer (matches Home & Movies shell) -->
+    <footer class="w-full bg-light-inverse-surface text-light-inverse-on-surface">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-inverse-primary text-headline-md" aria-hidden="true">local_movies</span>
+              <span class="font-headline text-headline-md" data-design-text-token="headline-md">CineBook</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Your guide to local cinema screenings and auditoriums.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Discover</h4>
+            <a href="#movies" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Movies</a>
+            <a href="#theatres" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Theatres</a>
+            <a href="#why-cinebook" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Why CineBook</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Company</h4>
+            <a href="#about" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">About Us</a>
+            <a href="#contact" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Contact</a>
+            <a href="#partners" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Theatre Partners</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Support</h4>
+            <a href="#help" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Help Center</a>
+            <a href="#privacy" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Privacy Policy</a>
+            <a href="#terms" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Terms of Use</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex items-center justify-between">
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 CineBook. All rights reserved.</p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Curated Cinema Discovery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('theatre-search-form');
+      var input = document.getElementById('theatre-search-input');
+      var cards = document.querySelectorAll('.theatre-card');
+      var gridSection = document.getElementById('theatres-grid-section');
+      var emptyState = document.getElementById('theatres-empty-state');
+      var resetBtn = document.getElementById('theatre-reset-btn');
+
+      function filterTheatres() {
+        var q = input ? input.value.trim().toLowerCase() : '';
+        var visible = 0;
+        cards.forEach(function (card) {
+          var hay = (card.getAttribute('data-search') || '').toLowerCase();
+          var show = !q || hay.indexOf(q) !== -1;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        gridSection.style.display = visible > 0 ? '' : 'none';
+        emptyState.classList.toggle('hidden', visible > 0);
+      }
+
+      if (form) form.addEventListener('submit', function (e) { e.preventDefault(); filterTheatres(); });
+      if (input) input.addEventListener('input', filterTheatres);
+      if (resetBtn) resetBtn.addEventListener('click', function () {
+        if (input) input.value = '';
+        filterTheatres();
+      });
+    })();
+  </script>
+
+
+</body></html>

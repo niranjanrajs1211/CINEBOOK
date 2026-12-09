@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Starlight Cinemas · CineBook</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/owner.css">
+</head>
+<body>
+  <div class="dashboard-shell">
+
+    <!-- Left Sidebar (Desktop) -->
+    <aside class="dashboard-sidebar" aria-label="Owner dashboard sidebar">
+      <div style="display: flex; flex-direction: column; gap: var(--space-xl);">
+        <a href="index.html" class="brand-link">
+          <span class="material-symbols-outlined brand-icon" aria-hidden="true">local_movies</span>
+          <span class="text-headline-md">CineBook</span>
+        </a>
+
+        <nav aria-label="Dashboard navigation" class="sidebar-nav">
+          <a href="owner-home.html" data-nav-page="owner-home.html" class="sidebar-link">
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
+            <span>Owner Home</span>
+          </a>
+          <a href="owner-dashboard.html" data-nav-page="owner-dashboard.html" class="sidebar-link is-active" aria-current="page">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="#movies-table" class="sidebar-link">
+            <span class="material-symbols-outlined" aria-hidden="true">movie</span>
+            <span>Movies</span>
+          </a>
+          <a href="#showtimes-forms" class="sidebar-link">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+            <span>Showtimes</span>
+          </a>
+          <a href="#movies-table" class="sidebar-link">
+            <span class="material-symbols-outlined" aria-hidden="true">sell</span>
+            <span>Ticket Prices</span>
+          </a>
+          <a href="#bookings-summary" class="sidebar-link">
+            <span class="material-symbols-outlined" aria-hidden="true">confirmation_number</span>
+            <span>Bookings</span>
+          </a>
+          <a href="#revenue-summary" class="sidebar-link">
+            <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
+            <span>Revenue</span>
+          </a>
+          <a href="theatre-profile.html" data-nav-page="theatre-profile.html" class="sidebar-link">
+            <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+            <span>Theatre Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div style="padding-top: var(--space-md); border-top: 1px solid var(--color-outline-variant); display: flex; flex-direction: column; gap: var(--space-sm);">
+        <div>
+          <p id="sidebar-venue-name" class="text-label-md text-muted">Starlight Cinemas</p>
+          <p class="text-body-sm text-muted">Owner Portal</p>
+        </div>
+        <a href="owner-login.html" data-owner-logout class="btn btn-secondary btn-sm btn-full">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div id="top" class="dashboard-main-wrap">
+
+      <!-- Tablet/Mobile Header -->
+      <header class="site-header dashboard-mobile-bar">
+        <div class="container site-header-inner">
+          <a href="index.html" class="brand-link">
+            <span class="material-symbols-outlined brand-icon" aria-hidden="true">local_movies</span>
+            <span class="text-headline-md">CineBook</span>
+          </a>
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open navigation menu">
+            <span id="nav-toggle-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+        <nav id="mobile-nav-panel" aria-label="Mobile dashboard navigation" class="mobile-nav-panel">
+          <a href="owner-home.html" data-nav-page="owner-home.html" class="nav-link">Owner Home</a>
+          <a href="owner-dashboard.html" data-nav-page="owner-dashboard.html" class="nav-link">Dashboard</a>
+          <a href="theatre-profile.html" data-nav-page="theatre-profile.html" class="nav-link">Theatre Profile</a>
+          <a href="index.html" class="nav-link">Public Site</a>
+          <a href="owner-login.html" data-owner-logout class="nav-link">Logout</a>
+        </nav>
+      </header>
+
+      <!-- Demo Note Banner -->
+      <div class="demo-banner">
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">info</span>
+          <p class="text-body-sm">Changes are saved in this browser only (demo)</p>
+        </div>
+      </div>
+
+      <!-- Dashboard Header -->
+      <header class="dashboard-header">
+        <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+          <h1 class="text-headline-lg">Dashboard</h1>
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;" class="text-muted">
+            <span id="dashboard-venue-name" class="text-title-md" style="color: var(--color-on-surface);">Starlight Cinemas</span>
+            <span aria-hidden="true">·</span>
+            <span style="display: inline-flex; align-items: center; gap: var(--space-xs);" class="text-body-sm">
+              <span class="material-symbols-outlined text-primary" style="font-size: 16px;" aria-hidden="true">location_on</span>
+              <span id="dashboard-venue-location">Downtown Arts District</span>
+            </span>
+          </div>
+        </div>
+
+        <a href="theatre-profile.html" class="btn btn-secondary btn-md">View Theatre Profile</a>
+      </header>
+
+      <main class="dashboard-content">
+
+        <!-- Row of 4 Summary Cards -->
+        <section id="overview" aria-label="Summary metrics" class="grid grid-4">
+          <article class="card card-pad" style="justify-content: space-between; gap: var(--space-sm);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="text-label-md text-muted uppercase">Movies Listed</span>
+              <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">movie</span>
+            </div>
+            <p id="metric-movies-count" class="text-headline-lg tabular-nums">5</p>
+            <span class="text-label-md text-muted">Counted from saved showtimes</span>
+          </article>
+
+          <article class="card card-pad" style="justify-content: space-between; gap: var(--space-sm);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="text-label-md text-muted uppercase">Active Showtimes</span>
+              <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">schedule</span>
+            </div>
+            <p id="metric-showtimes-count" class="text-headline-lg tabular-nums">13</p>
+            <span class="text-label-md text-muted">Counted from saved showtimes</span>
+          </article>
+
+          <article class="card card-pad" style="justify-content: space-between; gap: var(--space-sm);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="text-label-md text-muted uppercase">Sample Bookings</span>
+              <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">confirmation_number</span>
+            </div>
+            <p id="metric-bookings-count" class="text-headline-lg tabular-nums">240</p>
+            <span class="text-label-md text-muted">Sample data</span>
+          </article>
+
+          <article class="card card-pad" style="justify-content: space-between; gap: var(--space-sm);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="text-label-md text-muted uppercase">Sample Revenue</span>
+              <span class="material-symbols-outlined" style="color: var(--color-primary-container);" aria-hidden="true">payments</span>
+            </div>
+            <p id="metric-revenue-total" class="text-headline-lg tabular-nums">₹54,000</p>
+            <span class="text-label-md text-muted">Sample data</span>
+          </article>
+        </section>
+
+        <!-- Movies Listed Table -->
+        <section id="movies-table" class="card">
+          <div style="padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--color-outline-variant); display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);">
+            <h2 class="text-headline-md">Movies Listed &amp; Showtimes</h2>
+            <span id="table-entries-count" class="text-label-md text-muted">5 Active Entries</span>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Movie</th>
+                  <th>Screen</th>
+                  <th>Showtimes</th>
+                  <th>Ticket Price</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="showtimes-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Add Showtime & Edit Showtime -->
+        <section id="showtimes-forms" class="grid grid-2" style="align-items: start;">
+
+          <div class="card card-pad-lg" style="gap: var(--space-md);">
+            <h2 class="text-headline-md">Add New Showtime</h2>
+
+            <form id="add-showtime-form" novalidate style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label for="add-movie" class="form-label">Movie</label>
+                  <select id="add-movie" class="form-select" required aria-invalid="false" aria-describedby="add-movie-error">
+                    <option value="" selected>Select a movie</option>
+                  </select>
+                  <p id="add-movie-error" class="form-error hidden">Select a movie.</p>
+                </div>
+
+                <div class="form-group">
+                  <label for="add-screen" class="form-label">Screen</label>
+                  <select id="add-screen" class="form-select" required aria-invalid="false" aria-describedby="add-screen-error">
+                    <option value="" selected>Select a screen</option>
+                  </select>
+                  <p id="add-screen-error" class="form-error hidden">Select a screen.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label for="add-date" class="form-label">Date</label>
+                  <input id="add-date" type="date" class="form-input" required aria-invalid="false" aria-describedby="add-date-error">
+                  <p id="add-date-error" class="form-error hidden">Date is required.</p>
+                </div>
+
+                <div class="form-group">
+                  <label for="add-time" class="form-label">Time</label>
+                  <input id="add-time" type="time" value="19:30" class="form-input" required aria-invalid="false" aria-describedby="add-time-error">
+                  <p id="add-time-error" class="form-error hidden">Enter a time.</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="add-price" class="form-label">Ticket Price (₹)</label>
+                <input id="add-price" type="number" min="0.01" step="any" value="250" class="form-input tabular-nums" required aria-invalid="false" aria-describedby="add-price-error">
+                <p id="add-price-error" class="form-error hidden">Enter a valid ticket price greater than ₹0.</p>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Add Showtime</button>
+            </form>
+          </div>
+
+        </section>
+
+        <dialog id="edit-showtime-modal" class="card card-pad-lg card-highlight" aria-labelledby="edit-showtime-title">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-outline-variant); padding-bottom: var(--space-sm);">
+            <div>
+              <h2 id="edit-showtime-title" class="text-headline-md">Edit Showtime</h2>
+              <span class="badge" style="background-color: var(--color-surface-variant); color: var(--color-on-surface-variant);">Edit Mode</span>
+            </div>
+            <button id="close-edit-modal-btn" type="button" class="btn btn-secondary btn-sm" aria-label="Close edit showtime dialog">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <form id="edit-showtime-form" novalidate style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <input id="edit-showtime-id" type="hidden">
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label for="edit-movie" class="form-label">Movie</label>
+                <select id="edit-movie" class="form-select" required aria-invalid="false" aria-describedby="edit-movie-error"></select>
+                <p id="edit-movie-error" class="form-error hidden">Select a movie.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="edit-screen" class="form-label">Screen</label>
+                <select id="edit-screen" class="form-select" required aria-invalid="false" aria-describedby="edit-screen-error"></select>
+                <p id="edit-screen-error" class="form-error hidden">Select a screen.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label for="edit-date" class="form-label">Date</label>
+                <input id="edit-date" type="date" class="form-input" required aria-invalid="false" aria-describedby="edit-date-error">
+                <p id="edit-date-error" class="form-error hidden">Date is required.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="edit-times" class="form-label">Showtimes</label>
+                <input id="edit-times" type="text" placeholder="1:00 PM, 5:30 PM" class="form-input" required aria-invalid="false" aria-describedby="edit-times-error">
+                <p id="edit-times-error" class="form-error hidden">Enter valid times separated by commas, without duplicates.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-price" class="form-label">Ticket Price (₹)</label>
+              <input id="edit-price" type="number" min="0.01" step="any" class="form-input tabular-nums" required aria-invalid="false" aria-describedby="edit-price-error">
+              <p id="edit-price-error" class="form-error hidden">Enter a valid ticket price greater than ₹0.</p>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+              <button id="delete-showtime-btn" type="button" class="btn btn-danger btn-md">
+                <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                <span>Delete Showtime</span>
+              </button>
+              <div style="display: flex; align-items: center; justify-content: flex-end; gap: var(--space-sm);">
+                <button id="cancel-edit-btn" type="button" class="btn btn-secondary btn-md">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-md">Save Changes</button>
+              </div>
+            </div>
+          </form>
+        </dialog>
+
+        <!-- Booking Summary & Revenue Summary -->
+        <section class="grid grid-2">
+
+          <div id="bookings-summary" class="card card-pad" style="gap: var(--space-md);">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-outline-variant); padding-bottom: var(--space-sm);">
+              <h2 class="text-headline-md">Booking Summary</h2>
+              <span class="text-label-md text-muted">Sample data, not live</span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="padding-left: 0;">Movie</th>
+                    <th>Bookings</th>
+                    <th style="text-align: right; padding-right: 0;">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="revenue-summary" class="card card-pad" style="gap: var(--space-md);">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-outline-variant); padding-bottom: var(--space-sm);">
+              <h2 class="text-headline-md">Revenue Summary</h2>
+              <span class="text-label-md text-muted">Sample data, not live</span>
+            </div>
+
+            <div id="revenue-bars" style="display: flex; flex-direction: column; gap: var(--space-md); padding-top: var(--space-xs);"></div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/owner-dashboard.js"></script>
+</body>
+</html>

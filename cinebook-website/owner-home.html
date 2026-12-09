@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Home — CineBook Theatre Portal</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/owner.css">
+</head>
+<body>
+  <div class="page-shell">
+
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="material-symbols-outlined brand-icon" aria-hidden="true">local_movies</span>
+          <span class="text-headline-md">CineBook</span>
+        </a>
+
+        <nav aria-label="Owner portal navigation" class="site-nav">
+          <a href="owner-home.html" data-nav-page="owner-home.html" class="nav-link">Home</a>
+          <a href="owner-dashboard.html" data-nav-page="owner-dashboard.html" class="nav-link">Dashboard</a>
+          <a href="theatre-profile.html" data-nav-page="theatre-profile.html" class="nav-link">Theatre Profile</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="owner-login.html" data-owner-logout class="btn btn-secondary btn-sm header-desktop-only">
+            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </a>
+
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open navigation menu">
+            <span id="nav-toggle-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-panel" aria-label="Mobile owner navigation" class="mobile-nav-panel">
+        <a href="owner-home.html" data-nav-page="owner-home.html" class="nav-link">Home</a>
+        <a href="owner-dashboard.html" data-nav-page="owner-dashboard.html" class="nav-link">Dashboard</a>
+        <a href="theatre-profile.html" data-nav-page="theatre-profile.html" class="nav-link">Theatre Profile</a>
+        <a href="owner-login.html" data-owner-logout class="nav-link">Logout</a>
+      </nav>
+    </header>
+
+    <main id="top" class="page-main">
+
+      <!-- Welcome Section -->
+      <section class="section-pad" style="background-color: var(--color-surface-container-low); border-bottom: 1px solid var(--color-outline-variant);">
+        <div class="container" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <div class="venue-pill">
+            <span class="material-symbols-outlined" style="color: var(--color-primary-container); font-size: 16px;" aria-hidden="true">storefront</span>
+            <span id="owner-home-venue-name" class="text-label-md">Starlight Cinemas</span>
+          </div>
+          <h1 class="text-display-lg">Welcome back, Theatre Owner</h1>
+          <p class="text-body-lg text-muted" style="max-width: 60ch;">Manage your daily showtimes, ticket pricing, and venue profile for <span id="owner-home-venue-inline">Starlight Cinemas</span> from one place.</p>
+        </div>
+      </section>
+
+      <!-- Quick Navigation Cards -->
+      <section aria-label="Quick navigation" class="container section-pad">
+        <div class="grid grid-2">
+          <article class="card card-pad-lg" style="justify-content: space-between; gap: var(--space-lg);">
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+              <div class="icon-circle-lg">
+                <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+              </div>
+              <h2 class="text-headline-md">Go to Dashboard</h2>
+              <p class="text-body-md text-muted">View active screenings, schedule new showtimes, and adjust ticket prices across your auditoriums.</p>
+            </div>
+            <div>
+              <a href="owner-dashboard.html" class="btn btn-primary">
+                <span>Go to Dashboard</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card card-pad-lg" style="justify-content: space-between; gap: var(--space-lg);">
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+              <div class="icon-circle-lg">
+                <span class="material-symbols-outlined" aria-hidden="true">theaters</span>
+              </div>
+              <h2 class="text-headline-md">Open Theatre Profile</h2>
+              <p class="text-body-md text-muted">Update your venue address, screen count, parking and accessibility facilities, and contact details.</p>
+            </div>
+            <div>
+              <a href="theatre-profile.html" class="btn btn-secondary">
+                <span>Open Theatre Profile</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Management Overview -->
+      <section aria-label="Management overview" class="container" style="padding-bottom: var(--space-section);">
+        <h2 class="text-headline-lg" style="margin-bottom: var(--space-lg);">What you can manage</h2>
+
+        <div class="grid grid-3">
+          <article class="card card-pad" style="gap: var(--space-sm);">
+            <span class="material-symbols-outlined" style="color: var(--color-primary-container); font-size: 24px;" aria-hidden="true">schedule</span>
+            <h3 class="text-title-lg">Manage Showtimes</h3>
+            <p class="text-body-md text-muted">Add, edit, or remove movie screening times across all your auditoriums.</p>
+          </article>
+
+          <article class="card card-pad" style="gap: var(--space-sm);">
+            <span class="material-symbols-outlined" style="color: var(--color-primary-container); font-size: 24px;" aria-hidden="true">sell</span>
+            <h3 class="text-title-lg">Update Ticket Prices</h3>
+            <p class="text-body-md text-muted">Set standard, matinee, and weekend pricing per screen and projection format.</p>
+          </article>
+
+          <article class="card card-pad" style="gap: var(--space-sm);">
+            <span class="material-symbols-outlined" style="color: var(--color-primary-container); font-size: 24px;" aria-hidden="true">tune</span>
+            <h3 class="text-title-lg">Maintain Theatre Profile</h3>
+            <p class="text-body-md text-muted">Keep parking, wheelchair access, and venue amenities accurate for moviegoers.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How It Works Strip -->
+      <section aria-label="How it works" class="section-pad" style="background-color: var(--color-surface-container-low); border-top: 1px solid var(--color-outline-variant);">
+        <div class="container">
+          <h2 class="text-headline-lg" style="margin-bottom: var(--space-xl);">How it works</h2>
+
+          <div class="grid grid-3">
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              <span class="text-label-md text-primary uppercase">Step 1</span>
+              <h3 class="text-title-lg">Add showtimes</h3>
+              <p class="text-body-md text-muted">Select a movie and assign screening times to your auditoriums.</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              <span class="text-label-md text-primary uppercase">Step 2</span>
+              <h3 class="text-title-lg">Set prices</h3>
+              <p class="text-body-md text-muted">Configure ticket tiers and formats for each scheduled showtime.</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              <span class="text-label-md text-primary uppercase">Step 3</span>
+              <h3 class="text-title-lg">Keep profile up to date</h3>
+              <p class="text-body-md text-muted">Publish facility updates in this browser so listings stay accurate.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="owner-footer">
+      <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+        <p class="text-body-sm text-muted">© 2026 CineBook Theatre Owner Portal · <span id="owner-footer-venue">Starlight Cinemas</span></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/owner-home.js"></script>
+</body>
+</html>

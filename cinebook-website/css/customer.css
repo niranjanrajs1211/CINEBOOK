@@ -1,0 +1,499 @@
+/* ==========================================================================
+   CineBook Customer Pages Styles (Home, Movies, Theatres, About)
+   ========================================================================== */
+
+/* Hero Showcase */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-dark-surface);
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-scrim-base {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(22, 19, 17, 0.58);
+}
+
+.hero-scrim-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 19, 17, 0.72) 0%,
+    rgba(22, 19, 17, 0.38) 50%,
+    rgba(22, 19, 17, 0.90) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: var(--space-section) var(--space-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.hero-title {
+  color: var(--color-dark-on-surface);
+}
+
+.hero-subtitle {
+  color: var(--color-dark-on-surface-variant);
+  max-width: 60ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+}
+
+/* Overlapping Search Section */
+.hero-search-section {
+  position: relative;
+  z-index: 20;
+  max-width: 768px;
+  width: 100%;
+  margin: -32px auto 0;
+  padding: 0 var(--space-lg);
+}
+
+.hero-search-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.filter-chips-scroll {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-xs);
+}
+
+/* Section Headers */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.section-header-bordered {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.home-theatres-section {
+  padding-bottom: var(--space-section);
+}
+
+/* Movie Cards */
+.movies-row-home {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.movie-poster-wrap {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  background-color: var(--color-surface-container);
+  overflow: hidden;
+}
+
+.movie-poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-badge-top {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+}
+
+.release-ribbon {
+  position: absolute;
+  right: 0;
+  bottom: var(--space-md);
+  padding: 4px 12px;
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+  border-top-left-radius: var(--radius-full);
+  border-bottom-left-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+}
+
+.movie-card-body {
+  padding: var(--space-md);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.movie-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.movie-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Theatre Cards */
+.theatre-media {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background-color: var(--color-surface-container);
+  overflow: hidden;
+}
+
+.theatre-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.theatre-card-body {
+  padding: var(--space-lg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.theatre-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.theatre-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.theatre-location {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-on-surface-variant);
+}
+
+.theatre-highlight {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.facility-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.facility-mini-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-on-surface-variant);
+}
+
+/* Surface Strip Sections (Why CineBook, Page Headers, FAQ) */
+.surface-strip {
+  width: 100%;
+  background-color: var(--color-surface-container-low);
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.surface-strip-top-only {
+  border-bottom: none;
+}
+
+.surface-strip-bottom-only {
+  border-top: none;
+}
+
+.feature-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-primary-container);
+}
+
+.icon-circle-sm {
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-surface-container-low);
+}
+
+/* Movies Filter Bar */
+.filter-bar-grid {
+  display: grid;
+  grid-template-columns: 6fr 2fr 2fr 2fr;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.filter-search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  padding: 6px var(--space-md);
+}
+
+.filter-search-box:focus-within {
+  border-color: var(--color-primary);
+}
+
+.filter-search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.filter-search-box input:focus {
+  outline: none;
+}
+
+.filter-clear-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Empty State */
+.empty-state-box {
+  border-radius: var(--radius-default);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container-low);
+  padding: var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* About & Contact Page */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.social-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-surface);
+  transition: border-color var(--transition-state), color var(--transition-state);
+}
+
+.social-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.social-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-default);
+  padding: 0 var(--space-lg);
+}
+
+.faq-item {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  text-align: left;
+}
+
+.faq-panel {
+  padding-top: var(--space-sm);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .movies-row-home {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filter-bar-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-clear-wrap {
+    justify-content: flex-start;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .movies-row-home {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--space-md);
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-sm);
+  }
+
+  .movies-row-home > .card {
+    flex: 0 0 210px;
+    scroll-snap-align: start;
+    height: auto;
+  }
+
+  .hero-section {
+    min-height: 440px;
+  }
+
+  .hero-search-section {
+    margin-top: -24px;
+    padding: 0 var(--space-md);
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .filter-bar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-pill {
+    padding-left: var(--space-md);
+  }
+
+  .search-pill .btn {
+    padding: 10px var(--space-md);
+  }
+}
+

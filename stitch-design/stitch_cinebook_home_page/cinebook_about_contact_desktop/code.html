@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Contact — CineBook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#625E59',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5DED8',
+        'light-on-secondary-container': '#66625D',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1B6B3A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E6F4EA',
+        'light-on-success-container': '#0D4722',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EEE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#CCC5BF',
+        'dark-on-secondary': '#33302C',
+        'dark-secondary-container': '#4A4641',
+        'dark-on-secondary-container': '#BAB4AE',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#161311',
+        'dark-surface-bright': '#3C3836',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#33302D',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Newsreader"', 'sans-serif'],
+        'label': ['"Newsreader"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation (matches Home, Movies & Theatres shell) -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-light-primary-container text-headline-md" aria-hidden="true">local_movies</span>
+          <span class="font-headline text-headline-md tracking-tight" data-design-text-token="headline-md">CineBook</span>
+        </a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="#movies" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Movies</a>
+          <a href="#theatres" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Theatres</a>
+          <a href="#about" aria-current="page" class="font-label text-label-lg text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- About Section -->
+      <section id="about" class="w-full border-b border-light-outline-variant bg-light-surface-container-low py-section">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" class="font-display text-display-lg text-light-on-surface" data-design-text-token="display-lg">About CineBook</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">CineBook connects filmgoers with curated movie discovery and clear local theatre information—covering projection formats, accessibility, and screen counts—while offering theatre owners a dedicated management section to keep their venue listings up to date.</p>
+          </div>
+
+          <!-- Three Highlight Cards -->
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-light-primary-container" aria-hidden="true">movie</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">For Movie Lovers</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Browse now-showing slates, filter by genre or language, and compare nearby auditoriums.</p>
+            </article>
+
+            <article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-light-primary-container" aria-hidden="true">storefront</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">For Theatre Owners</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Manage screen counts, venue facilities, and showtime schedules through a dedicated owner portal.</p>
+            </article>
+
+            <article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-light-primary-container" aria-hidden="true">code</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Built with HTML, CSS and JavaScript</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Lightweight, responsive web architecture crafted for fast loading on any device.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section (Two Columns) -->
+      <section id="contact" class="max-w-7xl w-full mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Contact Information -->
+          <div class="col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Get in touch</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Questions about a listing, theatre partnership, or feedback? Reach our team directly.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-primary-container mt-0.5" aria-hidden="true">mail</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Email</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">hello@cinebook.app</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-primary-container mt-0.5" aria-hidden="true">call</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Phone</span>
+                  <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">+1 (555) 234-8910</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-primary-container mt-0.5" aria-hidden="true">location_on</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Address</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">410 Marquee Row, Suite 200, Arts District</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-primary-container mt-0.5" aria-hidden="true">schedule</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Working Hours</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Mon – Sat, 9:00 AM – 7:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+              <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Follow CineBook</span>
+              <div class="flex items-center gap-gutter-sm">
+                <a href="#facebook" aria-label="CineBook on Facebook" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+                </a>
+                <a href="#instagram" aria-label="CineBook on Instagram" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                </a>
+                <a href="#x" aria-label="CineBook on X" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                </a>
+                <a href="#youtube" aria-label="CineBook on YouTube" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Contact Form -->
+          <div class="col-span-7">
+            <form id="contact-form" novalidate class="p-gutter-xl rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Send us a message</h3>
+
+              <!-- Green Success Message State -->
+              <div id="contact-success" role="status" class="hidden p-gutter-md rounded-DEFAULT border border-light-success bg-light-success-container text-light-on-success-container flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined shrink-0" aria-hidden="true">check_circle</span>
+                <p class="font-body text-body-md" data-design-text-token="body-md">Thank you! Your message has been received and our team will reply shortly.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-name" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Name</label>
+                <input id="contact-name" type="text" placeholder="Your full name" class="w-full rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md px-gutter-md py-2.5 focus:border-light-primary focus:ring-0">
+                <p id="error-name" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Please enter your name.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-email" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Email</label>
+                <input id="contact-email" type="email" placeholder="you@example.com" class="w-full rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md px-gutter-md py-2.5 focus:border-light-primary focus:ring-0">
+                <p id="error-email" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Please enter a valid email address.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-message" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Message</label>
+                <textarea id="contact-message" rows="4" placeholder="Tell us how we can help..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md px-gutter-md py-2.5 focus:border-light-primary focus:ring-0"></textarea>
+                <p id="error-message" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Please enter a message before sending.</p>
+              </div>
+
+              <div class="pt-gutter-xs">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Send Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FAQ Section (Accordion with 5 questions, first expanded) -->
+      <section id="faq" class="w-full border-t border-light-outline-variant bg-light-surface-container-low py-section">
+        <div class="max-w-4xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Frequently Asked Questions</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Quick answers about discovering movies, theatres, and managing venue profiles.</p>
+          </div>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant bg-light-surface-container-lowest rounded-DEFAULT px-gutter-lg">
+            <!-- Q1 (Expanded by default) -->
+            <div class="faq-item py-gutter-md">
+              <button type="button" aria-expanded="true" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">What is CineBook?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant faq-icon transition-transform duration-state-change" aria-hidden="true">expand_less</span>
+              </button>
+              <div class="faq-panel pt-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">CineBook is a cinema discovery and theatre information platform that helps moviegoers browse current and upcoming films, compare local auditoriums, and check venue facilities in one place.</p>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="faq-item py-gutter-md">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Can I book tickets here?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant faq-icon transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel hidden pt-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">CineBook focuses on movie discovery and detailed theatre information so you can pick the right film and venue before heading to the box office or partner site.</p>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="faq-item py-gutter-md">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">How do theatre owners log in?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant faq-icon transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel hidden pt-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Theatre owners can sign in through the Theatre Partners portal linked in the footer to update screen counts, facilities, and showtime listings.</p>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="faq-item py-gutter-md">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Is my data stored online?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant faq-icon transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel hidden pt-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Browsing movies and theatres requires no account. Messages submitted through the contact form are used solely to respond to your inquiry.</p>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="faq-item py-gutter-md">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-gutter-md text-left">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">How do I contact support?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant faq-icon transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel hidden pt-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Use the contact form above or email hello@cinebook.app during working hours (Mon – Sat, 9:00 AM – 7:00 PM).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer (matches Home, Movies & Theatres shell) -->
+    <footer class="w-full bg-light-inverse-surface text-light-inverse-on-surface">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-inverse-primary text-headline-md" aria-hidden="true">local_movies</span>
+              <span class="font-headline text-headline-md" data-design-text-token="headline-md">CineBook</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Your guide to local cinema screenings and auditoriums.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Discover</h4>
+            <a href="#movies" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Movies</a>
+            <a href="#theatres" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Theatres</a>
+            <a href="#why-cinebook" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Why CineBook</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Company</h4>
+            <a href="#about" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">About Us</a>
+            <a href="#contact" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Contact</a>
+            <a href="#partners" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Theatre Partners</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md uppercase text-dark-on-surface-variant" data-design-text-token="label-md">Support</h4>
+            <a href="#help" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Help Center</a>
+            <a href="#privacy" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Privacy Policy</a>
+            <a href="#terms" class="font-body text-body-sm hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Terms of Use</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex items-center justify-between">
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 CineBook. All rights reserved.</p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Curated Cinema Discovery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var nameInput = document.getElementById('contact-name');
+      var emailInput = document.getElementById('contact-email');
+      var msgInput = document.getElementById('contact-message');
+      var errName = document.getElementById('error-name');
+      var errEmail = document.getElementById('error-email');
+      var errMsg = document.getElementById('error-message');
+      var successBox = document.getElementById('contact-success');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var valid = true;
+          var nameVal = nameInput.value.trim();
+          var emailVal = emailInput.value.trim();
+          var msgVal = msgInput.value.trim();
+
+          errName.classList.toggle('hidden', nameVal.length > 0);
+          if (!nameVal) valid = false;
+
+          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+          errEmail.classList.toggle('hidden', emailOk);
+          if (!emailOk) valid = false;
+
+          errMsg.classList.toggle('hidden', msgVal.length > 0);
+          if (!msgVal) valid = false;
+
+          if (valid) {
+            successBox.classList.remove('hidden');
+            form.reset();
+          } else {
+            successBox.classList.add('hidden');
+          }
+        });
+      }
+
+      document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          var panel = btn.parentElement.querySelector('.faq-panel');
+          var icon = btn.querySelector('.faq-icon');
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          panel.classList.toggle('hidden', expanded);
+          if (icon) icon.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
